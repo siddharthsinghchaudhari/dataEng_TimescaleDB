@@ -1,0 +1,37 @@
+{
+  "name": "cdc-source-a",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "source_a",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "postgres",
+    "database.dbname": "source_a",
+
+    "topic.prefix": "src.source_a",
+    "plugin.name": "pgoutput",
+    "publication.autocreate.mode": "filtered",
+    "slot.name": "cdc_source_a",
+
+    "schema.include.list": "tenant_x,tenant_y,tenant_z,public",
+    "table.include.list": "tenant_x.order_header,tenant_x.order_line,tenant_x.customer,tenant_y.order_header,tenant_y.order_line,tenant_y.customer,tenant_z.order_header,tenant_z.order_line,tenant_z.customer,public.product_catalog",
+
+    "tombstones.on.delete": "false",
+    "snapshot.mode": "always",
+    "time.precision.mode": "connect",
+    "decimal.handling.mode": "double",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "true",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+    "transforms.unwrap.add.fields": "op,source.schema,source.table,source.ts_ms"
+  }
+}
